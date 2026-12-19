@@ -3,77 +3,322 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>España Católica · enlaces</title>
+<title>España Católica</title>
+<meta name="description" content="La historia católica de España que nunca te contaron, en un minuto.">
+<meta name="claude:search" content="Web oscura y cinematográfica de España Católica con el Cristo crucificado de Velázquez de portada, mapa interactivo de España con historias, cuenta atrás a la próxima fiesta sobre la Inmaculada de Murillo, curiosidades sobre el Agnus Dei de Zurbarán y vídeos destacados.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#6e0d1a,#3a0710);--bg2:light-dark(#5a0a15,#2a050b);--ink:#fff6e6;--gold:#e7b453;--card:light-dark(rgba(255,246,230,.1),rgba(255,246,230,.07))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--fondo:#15100c;--fondo2:#1d1611;--oro:#CDA557;--oro2:#E9CD8A;--perg:#EFE5D2;--granate:#8A1A2B;--linea:rgba(239,229,210,.14)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-a{color:inherit;text-decoration:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--perg);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--oro2);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.fell{font-family:"IM Fell English",Georgia,serif;font-weight:400}
+h2{font:400 clamp(34px,8.5vw,54px)/1.02 "IM Fell English",Georgia,serif;margin:0 0 10px;letter-spacing:-.005em}
+.lead{margin:0 0 26px;color:rgba(239,229,210,.72);max-width:46ch}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+/* nav */
+.nav{position:fixed;top:12px;left:12px;right:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 10px 18px;border-radius:18px;background:rgba(21,16,12,.55);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--linea)}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 21px/1 "IM Fell English",serif}
+.marca svg{width:16px;height:22px}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.8} .nav ul a:hover{opacity:1}
+.iconos{display:flex;gap:6px}
+.ic{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(239,229,210,.08)}
+.ic:hover{background:rgba(239,229,210,.18)} .ic svg{width:18px;height:18px}
+@media (max-width:760px){.nav ul{display:none}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero-img{position:absolute;inset:0;z-index:-2;background:#0b0907 url("https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Cristo_crucificado.jpg/1280px-Cristo_crucificado.jpg") center 18%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(21,16,12,.15) 0%,rgba(21,16,12,.25) 40%,rgba(21,16,12,.92) 78%,var(--fondo) 100%),radial-gradient(120% 80% at 50% 30%,transparent 40%,rgba(10,8,6,.6))}
+.hero-txt{padding:0 22px 9vh;max-width:1080px;margin:0 auto;width:100%;text-align:center}
+.hero h1{font:400 clamp(58px,15vw,150px)/.9 "IM Fell English",serif;margin:0;letter-spacing:-.01em;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.hero p{font:italic 400 clamp(20px,4.6vw,28px)/1.35 "IM Fell English",serif;margin:16px auto 28px;max-width:30ch;color:var(--oro2)}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px}
+.cta.prim{background:var(--perg);color:#1a120c} .cta.prim:hover{background:#fff}
+.cta.sec{border:1px solid rgba(239,229,210,.4);background:rgba(21,16,12,.35);backdrop-filter:blur(6px)} .cta.sec:hover{border-color:var(--perg)}
+.cta svg{width:18px;height:18px}
+.cifras{display:flex;justify-content:center;gap:clamp(22px,6vw,60px);margin-top:34px;font-size:14px;color:rgba(239,229,210,.7)}
+.cifras b{display:block;font:400 clamp(28px,6vw,38px)/1 "IM Fell English",serif;color:var(--perg);margin-bottom:4px}
+.credito{position:absolute;right:16px;bottom:10px;font-size:11px;opacity:.45}
+section{padding:clamp(70px,12vw,120px) 0}
+/* mapa */
+.mapa-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+@media (max-width:820px){.mapa-grid{grid-template-columns:1fr}}
+.mapa{position:relative;border-radius:22px;background:radial-gradient(90% 80% at 45% 45%,#2a2018,#15100c 75%);border:1px solid var(--linea);padding:10px}
+.mapa svg{width:100%;height:auto;display:block}
+.tierra{fill:#231a13;stroke:var(--oro);stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 0 10px rgba(205,165,87,.25))}
+.pin{cursor:pointer;outline:none}
+.pin circle.halo{fill:var(--oro);opacity:.18;transition:r .2s,opacity .2s}
+.pin circle.punto{fill:var(--oro2);stroke:#15100c;stroke-width:3}
+.pin:hover circle.halo,.pin:focus-visible circle.halo{r:28;opacity:.3}
+.pin[aria-pressed="true"] circle.punto{fill:#fff}
+.pin[aria-pressed="true"] circle.halo{opacity:.45;r:30}
+.pin text{font:500 23px "Instrument Sans",sans-serif;fill:var(--perg);paint-order:stroke;stroke:#15100c;stroke-width:6px;pointer-events:none}
+.ficha{border-radius:22px;background:var(--fondo2);border:1px solid var(--linea);padding:24px;min-height:220px;overflow:hidden}
+.ficha.con-img{padding:0}
+.ficha.con-img img{width:100%;height:240px;object-fit:cover;object-position:center 25%}
+.ficha.con-img>div{padding:20px 24px 24px}
+.ficha h3{font:400 30px/1.1 "IM Fell English",serif;margin:0 0 8px}
+.ficha p{margin:0;color:rgba(239,229,210,.85)}
+.ficha .lugar{color:var(--oro);font-size:14px;font-weight:600;margin-bottom:6px}
+.ficha .vacia{font:italic 400 22px/1.4 "IM Fell English",serif;color:rgba(239,229,210,.7)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font:500 14px "Instrument Sans",sans-serif;background:transparent;color:var(--perg);border:1px solid var(--linea);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip:hover{border-color:rgba(239,229,210,.4)}
+.chip[aria-pressed="true"]{background:var(--perg);color:#15100c;border-color:var(--perg)}
+/* calendario */
+.cal{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;margin:0 22px;max-width:1036px;margin-inline:auto}
+.cal-bg{position:absolute;inset:0;z-index:-2;background:url("https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Murillo_-_Inmaculada_Concepci%C3%B3n_de_los_Venerables_o_de_Soult_%28Museo_del_Prado%2C_1678%29.jpg/1280px-Murillo_-_Inmaculada_Concepci%C3%B3n_de_los_Venerables_o_de_Soult_%28Museo_del_Prado%2C_1678%29.jpg") right 20%/cover no-repeat}
+.cal::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(21,16,12,.97) 0%,rgba(21,16,12,.88) 45%,rgba(21,16,12,.25) 100%)}
+@media (max-width:760px){.cal::before{background:linear-gradient(180deg,rgba(21,16,12,.55) 0%,rgba(21,16,12,.93) 45%)} .cal-bg{background-position:center 8%;background-size:auto 70%}}
+.cal-in{padding:clamp(34px,6vw,64px);max-width:600px}
+@media (max-width:760px){.cal-in{padding-top:300px}}
+.proxima{display:flex;gap:22px;align-items:center;margin-top:6px}
+.dias{flex:none;width:118px;height:118px;border-radius:50%;border:1px solid var(--oro);display:grid;place-content:center;text-align:center;background:rgba(205,165,87,.1)}
+.dias b{font:400 52px/1 "IM Fell English",serif;color:var(--oro2)}
+.dias span{font-size:12px;color:rgba(239,229,210,.7)}
+.proxima h3{font:400 32px/1.05 "IM Fell English",serif;margin:0 0 4px}
+.proxima .fecha{color:var(--oro);font-weight:600;font-size:14px;margin:0 0 6px}
+.proxima p{margin:0;color:rgba(239,229,210,.85)}
+.luego{list-style:none;margin:28px 0 0;padding:0}
+.luego li{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--linea);font-size:16px}
+.luego li b{font-weight:500;color:rgba(239,229,210,.6)}
+/* sabías */
+.sab{position:relative;isolation:isolate;text-align:center}
+.sab-bg{position:absolute;inset:0;z-index:-2;background:url("https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Francisco_de_Zurbar%C3%A1n_006.jpg/1600px-Francisco_de_Zurbar%C3%A1n_006.jpg") center/cover no-repeat;opacity:.55}
+.sab::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--fondo) 0%,rgba(21,16,12,.55) 30%,rgba(21,16,12,.55) 70%,var(--fondo) 100%)}
+.carta{max-width:720px;margin:0 auto;min-height:180px;display:grid;place-content:center}
+.carta p{font:400 clamp(26px,5.4vw,40px)/1.22 "IM Fell English",serif;margin:0;text-shadow:0 2px 24px rgba(0,0,0,.7)}
+.carta .fuente{font:500 14px "Instrument Sans",sans-serif;color:var(--oro2);margin-top:16px;text-shadow:none}
+.carta.gira{animation:entra .45s ease}
+@keyframes entra{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+.boton{margin-top:28px;font:600 16px "Instrument Sans",sans-serif;background:var(--perg);color:#15100c;border:0;border-radius:999px;padding:14px 24px;cursor:pointer}
+.boton:hover{background:#fff}
+/* vídeos */
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.vid{position:relative;display:block;aspect-ratio:3/4;border-radius:20px;overflow:hidden;text-decoration:none;background:#0d0a08;border:1px solid var(--linea)}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vid:hover img{transform:scale(1.04)}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(13,10,8,.94))}
+.vid .txt{position:absolute;left:0;right:0;bottom:0;padding:18px;z-index:1}
+.vid .num{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(239,229,210,.16);backdrop-filter:blur(6px);margin-bottom:10px}
+.vid h3{font:400 25px/1.08 "IM Fell English",serif;margin:0}
+.vid p{margin:6px 0 0;font-size:14px;color:rgba(239,229,210,.7)}
+/* tienda */
+.tienda{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.prod{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--fondo2);border:1px solid var(--linea)}
+.prod .foto{height:190px;background:#0d0a08 center/cover no-repeat;position:relative}
+.prod .estado{position:absolute;top:12px;left:12px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--perg);color:#15100c}
+.prod .estado.pronto{background:rgba(21,16,12,.7);color:var(--perg);border:1px solid var(--linea);backdrop-filter:blur(6px)}
+.prod .cuerpo{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod h3{font:400 26px/1.08 "IM Fell English",serif;margin:0}
+.prod p{margin:0;font-size:15px;color:rgba(239,229,210,.75);flex:1}
+.prod .precio{font-weight:600;color:var(--oro2);font-size:15px}
+.prod .cta{align-self:flex-start;margin-top:6px;padding:11px 18px;font-size:15px}
+.apoyo{margin-top:22px;padding:20px 22px;border-radius:20px;border:1px dashed rgba(205,165,87,.45);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.apoyo p{margin:0;max-width:52ch;color:rgba(239,229,210,.8)}
+footer{border-top:1px solid var(--linea);padding:50px 22px 60px;text-align:center}
+footer .fell{font-size:34px;margin:0}
+footer p{margin:6px 0;color:rgba(239,229,210,.7)}
+footer .ctas{margin-top:20px}
+footer small{display:block;margin-top:26px;font-size:12px;opacity:.45;max-width:60ch;margin-inline:auto}
 </style>
 </head>
 <body>
-<style>
-.top{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 16px 8px;background:radial-gradient(circle at 50% 38%,rgba(231,180,83,.28),transparent 62%)}
-.top svg{width:min(62vw,250px);height:auto}
-h1{font:700 clamp(32px,9vw,46px)/1.05 Cinzel,serif;margin:14px 0 6px;letter-spacing:.01em}
-.sub{margin:0;max-width:30ch;opacity:.88}
-</style>
-<header class="top">
-<svg viewBox="0 0 240 240" role="img" aria-label="Fachada de iglesia con una cruz">
- <g fill="none" stroke="#e7b453" stroke-width="2" opacity=".55">
-  <circle cx="120" cy="112" r="98"/><circle cx="120" cy="112" r="84" stroke-dasharray="2 6"/>
- </g>
- <rect x="113" y="14" width="14" height="44" rx="2" fill="#e7b453"/>
- <rect x="99" y="26" width="42" height="13" rx="2" fill="#e7b453"/>
- <path d="M84 96 L120 62 L156 96 Z" fill="#fff6e6"/>
- <rect x="88" y="96" width="64" height="92" fill="#fff6e6"/>
- <path d="M40 128 L76 108 L76 188 L40 188 Z M200 128 L164 108 L164 188 L200 188 Z" fill="#f1dfc0"/>
- <rect x="76" y="108" width="12" height="80" fill="#f1dfc0"/><rect x="152" y="108" width="12" height="80" fill="#f1dfc0"/>
- <circle cx="120" cy="118" r="12" fill="#6e0d1a"/><circle cx="120" cy="118" r="5" fill="#e7b453"/>
- <path d="M106 188 V156 a14 14 0 0 1 28 0 V188 Z" fill="#6e0d1a"/>
- <path d="M52 150 a8 8 0 0 1 16 0 v14 h-16 Z M172 150 a8 8 0 0 1 16 0 v14 h-16 Z" fill="#6e0d1a" opacity=".85"/>
- <rect x="28" y="188" width="184" height="8" rx="2" fill="#e7b453"/>
-</svg>
+<nav class="nav" aria-label="Principal">
+<a class="marca" href="#"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M6 0h4v6h6v4h-6v12H6V10H0V6h6z" fill="#CDA557"/></svg>España Católica</a>
+<ul><li><a href="#mapa">Mapa</a></li><li><a href="#calendario">Calendario</a></li><li><a href="#sabias">Curiosidades</a></li><li><a href="#videos">Vídeos</a></li><li><a href="#tienda">Recursos</a></li></ul>
+<div class="iconos">
+<a class="ic" href="https://www.instagram.com/espanacatolica/" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a>
+<a class="ic" href="https://www.tiktok.com/@espanacatolica" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 3c.5 3 2.5 4.8 5.5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a>
+<a class="ic" href="https://www.youtube.com/@CatolicaEspa%C3%B1a" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#15100c"/></svg></a>
+</div>
+</nav>
+<header class="hero">
+<div class="hero-img" role="img" aria-label="Cristo crucificado, de Velázquez"></div>
+<div class="hero-txt">
 <h1>España Católica</h1>
-<p class="sub">La historia católica de España, contada en 1 minuto</p>
+<p>La historia católica de España que nunca te contaron, contada en un minuto.</p>
+<div class="ctas">
+<a class="cta prim" href="https://www.instagram.com/espanacatolica/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Síguenos en Instagram</a>
+<a class="cta sec" href="https://www.youtube.com/@CatolicaEspa%C3%B1a">Ver en YouTube</a>
+<a class="cta sec" href="https://www.tiktok.com/@espanacatolica">TikTok</a>
+</div>
+<div class="cifras"><div><b>+700.000</b>visualizaciones</div><div><b>Cada día</b>un vídeo nuevo</div></div>
+</div>
+<span class="credito">Velázquez, «Cristo crucificado», Museo del Prado</span>
 </header>
-
-<style>
-main{max-width:520px;margin:0 auto;padding:18px 16px 40px}
-h2{font:600 13px/1.2 Inter,sans-serif;color:var(--gold);margin:26px 4px 10px}
-.btn{display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 16px;margin-bottom:12px;border-radius:16px;background:var(--card);border:1px solid rgba(231,180,83,.35);font-weight:600;transition:transform .15s,background .15s}
-.btn:hover,.btn:focus-visible{background:rgba(231,180,83,.22);transform:translateY(-1px)}
-.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.btn svg{width:28px;height:28px;flex:none;fill:var(--ink)}
-.btn span{flex:1}.btn small{display:block;font-weight:400;opacity:.75;font-size:13px}
-.btn i{font-style:normal;color:var(--gold);font-size:20px}
-.vid{display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 16px;margin-bottom:12px;border-radius:16px;background:var(--gold);color:#3a0710;font-weight:600}
-.vid:hover,.vid:focus-visible{filter:brightness(1.06)}
-.vid:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.vid b{font:700 22px/1 Cinzel,serif;flex:none;width:28px;text-align:center}
-.vid small{display:block;font-weight:500;font-size:13px;opacity:.8}
-footer{text-align:center;font-size:13px;opacity:.7;padding:8px 16px 32px}
-</style>
-<main>
-<h2>Síguenos</h2>
-<a class="btn" href="https://www.tiktok.com/@espanacatolica">
- <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.8 5.8 0 1 0 5 5.8V9a7.4 7.4 0 0 0 4.3 1.4V7.2a4.3 4.3 0 0 1-3.2-1.4Z"/></svg>
- <span>TikTok<small>@espanacatolica</small></span><i>›</i></a>
-<a class="btn" href="https://www.instagram.com/espanacatolica/">
- <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM12 4.2c2.5 0 2.8 0 3.8.1 2.6.1 3.8 1.3 3.9 3.9v7.6c-.1 2.6-1.3 3.8-3.9 3.9H8.2c-2.6-.1-3.8-1.3-3.9-3.9V8.2c.1-2.6 1.3-3.8 3.9-3.9h3.8ZM12 2.5H8.1C4.6 2.7 2.7 4.6 2.5 8.1v7.8c.2 3.5 2.1 5.4 5.6 5.6h7.8c3.5-.2 5.4-2.1 5.6-5.6V8.1c-.2-3.5-2.1-5.4-5.6-5.6H12Z"/></svg>
- <span>Instagram<small>@espanacatolica</small></span><i>›</i></a>
-<a class="btn" href="https://www.youtube.com/@CatolicaEspa%C3%B1a">
- <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg>
- <span>YouTube<small>@CatolicaEspaña</small></span><i>›</i></a>
-
+<section id="mapa">
+<div class="wrap">
+<h2>El mapa de las historias</h2>
+<p class="lead">Cada punto es un milagro, un santo o una tradición que nació allí. Toca uno.</p>
+<div class="mapa-grid">
+<div class="mapa"><svg id="svgMapa" viewBox="0 0 800 660" role="group" aria-label="Mapa de España con historias"></svg></div>
+<div>
+<div class="ficha" id="ficha" aria-live="polite"><p class="vacia">Elige un lugar del mapa. Empieza por Calanda, donde a un hombre le volvió a crecer la pierna.</p></div>
+<div class="chips" id="chips" aria-label="Lugares"></div>
+</div>
+</div>
+</div>
+</section>
+<section id="calendario" style="padding-top:0">
+<div class="cal">
+<div class="cal-bg" role="img" aria-label="Inmaculada de los Venerables, de Murillo"></div>
+<div class="cal-in">
+<h2>Lo próximo en el calendario</h2>
+<p class="lead">Las fiestas que vienen y lo que se celebra en cada una.</p>
+<div class="proxima" id="proxima"></div>
+<ul class="luego" id="luego"></ul>
+</div>
+</div>
+</section>
+<section class="sab" id="sabias">
+<div class="sab-bg" role="img" aria-label="Agnus Dei, de Zurbarán"></div>
+<div class="wrap">
+<h2 style="color:var(--oro2);font-size:clamp(22px,5vw,30px)">¿Sabías que…?</h2>
+<div class="carta" id="carta" aria-live="polite"></div>
+<button class="boton" id="otra" type="button">Otra curiosidad</button>
+</div>
+</section>
+<section id="videos">
+<div class="wrap">
 <h2>Empieza por aquí</h2>
-<a class="vid" href="https://www.youtube.com/shorts/wGs4XdOX6K4"><b>✦</b><span>¿Tienes bien puesto el belén?<small>El vídeo más visto</small></span></a>
-<a class="vid" href="https://www.youtube.com/shorts/PIh5SkmHQaI"><b>1</b><span>Por qué te santiguas con agua bendita<small>Serie · Cosas que haces en misa y no sabes por qué</small></span></a>
-</main>
-<footer>Un vídeo nuevo cada día · Ad maiorem Dei gloriam</footer>
+<p class="lead">Los vídeos que más se han visto.</p>
+<div class="vids">
+<a class="vid" href="https://www.youtube.com/@CatolicaEspa%C3%B1a/shorts"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Adoraci%C3%B3n_de_los_pastores_%28Murillo%29.jpg/960px-Adoraci%C3%B3n_de_los_pastores_%28Murillo%29.jpg" alt="" loading="lazy"><div class="txt"><span class="num">426.000 en YouTube</span><h3>¿Tienes bien puesto el belén?</h3><p>Los errores que casi todos cometemos al montarlo.</p></div></a>
+<a class="vid" href="https://www.instagram.com/espanacatolica/reels/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Francisco_de_Zurbar%C3%A1n_006.jpg/1600px-Francisco_de_Zurbar%C3%A1n_006.jpg" alt="" loading="lazy" style="object-position:30% 50%"><div class="txt"><span class="num">96.000 en Instagram</span><h3>La sangre de San Genaro no licuó</h3><p>Por qué no es un mal presagio.</p></div></a>
+<a class="vid" href="https://www.instagram.com/espanacatolica/reels/"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/L%27Aparici%C3%B3_de_la_Mare_de_D%C3%A9u_del_Pilar%2C_Francisco_de_Goya%2C_1775-1785.jpg/800px-L%27Aparici%C3%B3_de_la_Mare_de_D%C3%A9u_del_Pilar%2C_Francisco_de_Goya%2C_1775-1785.jpg" alt="" loading="lazy"><div class="txt"><span class="num">63.000 en Instagram</span><h3>El milagro de Calanda</h3><p>La pierna que volvió a crecer, ante decenas de testigos.</p></div></a>
+<a class="vid" href="https://www.youtube.com/@CatolicaEspa%C3%B1a/shorts"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Adoraci%C3%B3n_de_los_pastores_%28Ma%C3%ADno%29.jpg/800px-Adoraci%C3%B3n_de_los_pastores_%28Ma%C3%ADno%29.jpg" alt="" loading="lazy" style="object-position:center 30%"><div class="txt"><span class="num">Nuevo</span><h3>La tregua de Navidad de 1914</h3><p>La noche en que calló la Primera Guerra Mundial.</p></div></a>
+</div>
+</div>
+</section>
+<section id="tienda" style="padding-top:0">
+<div class="wrap">
+<h2>Para rezar y regalar</h2>
+<p class="lead">Recursos para vivir la fe en casa. Los gratuitos se descargan al momento.</p>
+<div class="tienda">
+<article class="prod"><div class="foto" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Adoraci%C3%B3n_de_los_pastores_%28Ma%C3%ADno%29.jpg/800px-Adoraci%C3%B3n_de_los_pastores_%28Ma%C3%ADno%29.jpg');background-position:center 35%"><span class="estado">Gratis</span></div><div class="cuerpo"><h3>Novena de Aguinaldos</h3><p>Las oraciones de cada día, del 16 al 24 de diciembre, listas para rezar en familia delante del belén.</p><span class="precio">Para imprimir o guardar en PDF</span><a class="cta prim" href="novena.html">Descargar gratis</a></div></article>
+<article class="prod"><div class="foto" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Murillo_-_Inmaculada_Concepci%C3%B3n_de_los_Venerables_o_de_Soult_%28Museo_del_Prado%2C_1678%29.jpg/1280px-Murillo_-_Inmaculada_Concepci%C3%B3n_de_los_Venerables_o_de_Soult_%28Museo_del_Prado%2C_1678%29.jpg');background-position:center 15%"><span class="estado pronto">Próximamente</span></div><div class="cuerpo"><h3>Calendario 2027 de la España católica</h3><p>Un santo, un milagro o una batalla de nuestra historia en cada mes, con los dibujos de los vídeos.</p><span class="precio">En enero</span><a class="cta sec" href="https://www.instagram.com/espanacatolica/">Avísame por Instagram</a></div></article>
+<article class="prod"><div class="foto" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Adoraci%C3%B3n_de_los_pastores_%28Murillo%29.jpg/960px-Adoraci%C3%B3n_de_los_pastores_%28Murillo%29.jpg');background-position:center 30%"><span class="estado pronto">Próximamente</span></div><div class="cuerpo"><h3>La Navidad española</h3><p>Guía ilustrada de dónde vienen el belén, los villancicos, el turrón y las uvas.</p><span class="precio">Guía en PDF</span><a class="cta sec" href="https://www.instagram.com/espanacatolica/">Avísame por Instagram</a></div></article>
+</div>
+<div class="apoyo"><p>¿Te gusta lo que hacemos? La mejor forma de ayudar es compartir un vídeo con alguien que no nos conozca.</p><a class="cta prim" href="https://www.instagram.com/espanacatolica/">Seguir a España Católica</a></div>
+</div>
+</section>
+<footer>
+<p class="fell">España Católica</p>
+<p>Un vídeo nuevo cada día. ¿Conoces una historia de tu pueblo? Cuéntanosla.</p>
+<div class="ctas">
+<a class="cta prim" href="https://www.instagram.com/espanacatolica/">Instagram</a>
+<a class="cta sec" href="https://www.tiktok.com/@espanacatolica">TikTok</a>
+<a class="cta sec" href="https://www.youtube.com/@CatolicaEspa%C3%B1a">YouTube</a>
+</div>
+<small>Pinturas: Velázquez, Murillo, Zurbarán, Maíno, Goya y Francisco Camilo, de dominio público (Wikimedia Commons).</small>
+</footer>
+<script>
+// ---------- MAPA ----------
+const costa=[[-8.87,41.87],[-8.9,42.15],[-8.85,42.6],[-9.3,42.92],[-9.25,43.2],[-8.3,43.55],[-7.9,43.75],[-7.0,43.55],[-5.8,43.62],[-4.5,43.42],[-3.8,43.48],[-3.0,43.35],[-1.8,43.38],[-1.4,43.05],[-0.7,42.85],[0.0,42.7],[0.7,42.85],[1.4,42.6],[2.0,42.42],[3.17,42.43],[3.3,42.25],[3.2,41.9],[2.2,41.4],[1.0,41.05],[0.9,40.72],[0.2,40.1],[-0.3,39.5],[-0.1,38.9],[0.2,38.75],[-0.5,38.3],[-0.7,37.95],[-0.85,37.6],[-1.6,37.3],[-2.0,36.75],[-2.9,36.75],[-4.4,36.7],[-5.3,36.15],[-5.6,36.02],[-6.0,36.3],[-6.4,36.8],[-6.9,37.2],[-7.4,37.2],[-7.5,37.6],[-7.25,38.2],[-7.0,38.7],[-7.3,39.4],[-7.0,39.7],[-6.9,40.25],[-6.8,40.9],[-6.4,41.3],[-6.2,41.6],[-6.6,41.95],[-7.2,41.9],[-8.1,41.82]];
+const P=([lo,la])=>[(lo+9.6)*58+12,(44.1-la)*75+16];
+const lugares=[
+{id:"santiago",img:"https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/El_Ap%C3%B3stol_Santiago_a_caballo_o_Santiago_Matamoros%2C_de_Francisco_Camilo_%28Museo_del_Prado%29.jpg/800px-El_Ap%C3%B3stol_Santiago_a_caballo_o_Santiago_Matamoros%2C_de_Francisco_Camilo_%28Museo_del_Prado%29.jpg",n:"Santiago",ll:[-8.54,42.88],t:"El apóstol que da nombre al Camino",d:"Aquí se veneran los restos del apóstol Santiago, patrón de España. Desde el siglo IX, peregrinos de toda Europa caminan hasta su tumba.",dx:12,dy:-12},
+{id:"covadonga",n:"Covadonga",ll:[-5.05,43.31],t:"Donde empezó la Reconquista",d:"Según la tradición, en el año 722 Don Pelayo venció aquí a un ejército musulmán con la ayuda de la Virgen. La Santina es la patrona de Asturias.",dx:-10,dy:-14},
+{id:"loyola",n:"Loyola",ll:[-2.28,43.17],t:"La cuna de los jesuitas",d:"San Ignacio de Loyola nació aquí en 1491. Fue soldado, cayó herido, leyó vidas de santos mientras se curaba… y acabó fundando la Compañía de Jesús.",dx:12,dy:-10},
+{id:"montserrat",n:"Montserrat",ll:[1.84,41.59],t:"La Moreneta",d:"La Virgen de Montserrat es la patrona de Cataluña. Su escolanía de niños cantores es una de las más antiguas de Europa.",dx:-40,dy:-16},
+{id:"zaragoza",img:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/L%27Aparici%C3%B3_de_la_Mare_de_D%C3%A9u_del_Pilar%2C_Francisco_de_Goya%2C_1775-1785.jpg/800px-L%27Aparici%C3%B3_de_la_Mare_de_D%C3%A9u_del_Pilar%2C_Francisco_de_Goya%2C_1775-1785.jpg",n:"Zaragoza",ll:[-0.88,41.65],t:"La Virgen que vino en vida",d:"La tradición cuenta que la Virgen María, todavía en vida, se apareció al apóstol Santiago a orillas del Ebro y le dejó un pilar. Es la patrona de la Hispanidad.",dx:-52,dy:-12},
+{id:"calanda",n:"Calanda",ll:[-0.23,40.94],t:"La pierna que volvió a crecer",d:"En 1640, Miguel Juan Pellicer, que tenía una pierna amputada, despertó con ella de nuevo tras encomendarse a la Virgen del Pilar. Hubo un proceso con decenas de testigos.",dx:12,dy:6},
+{id:"avila",n:"Ávila",ll:[-4.70,40.66],t:"Santa Teresa de Jesús",d:"Nació en Ávila en 1515. Reformó el Carmelo, fundó conventos por media España y es doctora de la Iglesia.",dx:-44,dy:-12},
+{id:"madrid",n:"Madrid",ll:[-3.70,40.42],t:"Uvas y belenes",d:"En la Puerta del Sol nacieron las doce uvas, muy probablemente como una burla a los ricos. Y en el Palacio Real se monta cada Navidad el Belén del Príncipe.",dx:12,dy:6},
+{id:"toledo",n:"Toledo",ll:[-4.02,39.86],t:"Santa Leocadia",d:"Mártir del siglo IV y patrona de Toledo. Su fiesta es el 9 de diciembre.",dx:12,dy:8},
+{id:"guadalupe",n:"Guadalupe",ll:[-5.33,39.45],t:"El santuario de los Reyes Católicos",d:"En el monasterio de la Virgen de Guadalupe rezaron los Reyes Católicos y Cristóbal Colón, que puso su nombre a una isla del Caribe.",dx:-50,dy:22},
+{id:"merida",n:"Mérida",ll:[-6.34,38.92],t:"Santa Eulalia",d:"Murió mártir en el año 304, con apenas doce o trece años. Su fiesta es el 10 de diciembre.",dx:-44,dy:24},
+{id:"alcoy",n:"Alcoy",ll:[-0.47,38.70],t:"La cabalgata más antigua",d:"La cabalgata de Reyes de Alcoy está documentada desde 1866. Empezó como un acto benéfico: los Reyes visitaban a los enfermos y llevaban regalos a los niños pobres.",dx:12,dy:-4},
+{id:"alicante",n:"Alicante",ll:[-0.48,38.35],t:"Sueldo en turrón",d:"Un documento de 1582 cuenta que la ciudad pagaba en Navidad parte del sueldo de sus trabajadores en turrón: una arroba, unos once kilos y medio.",dx:14,dy:30},
+{id:"murcia",n:"Murcia",ll:[-1.13,37.99],t:"El belén de Salzillo",d:"Francisco Salzillo talló en el siglo XVIII un belén de más de quinientas figuras, mucho más sobrio y devoto que los de Nápoles.",dx:-62,dy:10},
+{id:"cadiz",n:"Cádiz",ll:[-6.29,36.53],t:"La primera Lotería Nacional",d:"En 1812, con la ciudad sitiada por Napoleón, se celebró aquí el primer sorteo de la Lotería Nacional.",dx:12,dy:6},
+{id:"palma",n:"Palma",ll:[2.65,39.57],t:"Un belén de 1480",d:"Aquí se conservan figuras de belén talladas hacia 1480: el belén de estilo napolitano más antiguo de Europa que todavía se monta.",dx:-18,dy:30},
+];
+const ns="http://www.w3.org/2000/svg", svg=document.getElementById("svgMapa");
+const el=(t,a={},p=svg)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+el("path",{class:"tierra",d:"M"+costa.map(P).map(p=>p.map(v=>v.toFixed(1)).join(",")).join("L")+"Z"});
+// Baleares
+[[2.95,39.6,40,22],[4.1,39.95,16,9],[1.4,38.98,12,8]].forEach(([lo,la,rx,ry])=>{const[x,y]=P([lo,la]);el("ellipse",{class:"tierra",cx:x,cy:y,rx,ry});});
+const ficha=document.getElementById("ficha"), chips=document.getElementById("chips");
+const pins={}, chipEls={};
+function elegir(id){
+const L=lugares.find(l=>l.id===id);
+for(const k in pins){pins[k].setAttribute("aria-pressed",k===id);chipEls[k].setAttribute("aria-pressed",k===id);}
+ficha.innerHTML=(L.img?`<img src="${L.img}" alt="" loading="lazy">`:"")+`<div><p class="lugar">${L.n}</p><h3>${L.t}</h3><p>${L.d}</p></div>`; ficha.classList.toggle("con-img",!!L.img);
+}
+lugares.forEach(L=>{
+const[x,y]=P(L.ll);
+const g=el("g",{class:"pin",tabindex:0,role:"button","aria-label":L.n,"aria-pressed":"false"});
+el("circle",{class:"halo",cx:x,cy:y,r:20},g); el("circle",{class:"punto",cx:x,cy:y,r:10},g);
+const tx=el("text",{x:x+L.dx,y:y+L.dy},g); tx.textContent=L.n;
+g.addEventListener("click",()=>elegir(L.id));
+g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();elegir(L.id);}});
+pins[L.id]=g;
+const c=document.createElement("button"); c.className="chip"; c.type="button"; c.textContent=L.n; c.setAttribute("aria-pressed","false");
+c.onclick=()=>elegir(L.id); chips.appendChild(c); chipEls[L.id]=c;
+});
+// ---------- CALENDARIO ----------
+const fiestas=[
+["01-01","Santa María, Madre de Dios","El año empieza mirando a la Virgen."],
+["01-06","Epifanía","Los Reyes Magos adoran al Niño. En España, el día de los regalos."],
+["01-20","San Sebastián","Mártir romano, patrón de muchos pueblos de España."],
+["02-02","La Candelaria","María presenta a Jesús en el Templo: la fiesta de las candelas."],
+["03-19","San José","El padre de Jesús en la tierra. Día del Padre en España."],
+["2027-03-21","Domingo de Ramos","Empieza la Semana Santa de 2027."],
+["2027-03-26","Viernes Santo","La Pasión y muerte del Señor."],
+["2027-03-28","Domingo de Resurrección","Cristo ha resucitado: la fiesta más grande del año."],
+["03-29","El milagro de Calanda","Aniversario del milagro de 1640."],
+["04-23","San Jorge","Patrón de Aragón."],
+["05-15","San Isidro Labrador","Patrón de Madrid y de los agricultores."],
+["07-25","Santiago Apóstol","El patrón de España."],
+["08-15","La Asunción","María, llevada al cielo en cuerpo y alma."],
+["10-12","Virgen del Pilar","Patrona de la Hispanidad."],
+["10-15","Santa Teresa de Jesús","La santa de Ávila, doctora de la Iglesia."],
+["11-01","Todos los Santos","La fiesta de todos los que ya están en el cielo."],
+["12-08","La Inmaculada","Patrona de España. Los sacerdotes españoles pueden vestir de azul."],
+["12-09","Santa Leocadia","Mártir y patrona de Toledo."],
+["12-10","Santa Eulalia de Mérida","La niña mártir del año 304."],
+["12-12","Virgen de Guadalupe","La Virgen que se apareció en México a san Juan Diego."],
+["12-16","Empieza la novena","Posadas en México y novena de aguinaldos en Colombia."],
+["12-24","Nochebuena","La Misa del Gallo, a medianoche."],
+["12-25","Navidad","Nace el Niño Jesús en Belén."],
+["12-28","Santos Inocentes","Los niños de Belén que mató Herodes."],
+["12-31","Nochevieja","Doce uvas y gracias por el año."],
+];
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const hoy=new Date(); hoy.setHours(0,0,0,0);
+function fechaDe(k){ if(k.length===10){const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d);}
+const[m,d]=k.split("-").map(Number); let f=new Date(hoy.getFullYear(),m-1,d); if(f<hoy)f=new Date(hoy.getFullYear()+1,m-1,d); return f;}
+const prox=fiestas.map(([k,t,d])=>({f:fechaDe(k),t,d})).filter(x=>x.f>=hoy).sort((a,b)=>a.f-b.f);
+const dias=f=>Math.round((f-hoy)/864e5), fmt=f=>`${f.getDate()} de ${MESES[f.getMonth()]}`;
+const p0=prox[0], n0=dias(p0.f);
+document.getElementById("proxima").innerHTML=`<div class="dias">${n0===0?'<b>Hoy</b>':`<span>faltan</span><b>${n0}</b><span>${n0===1?"día":"días"}</span>`}</div><div><h3>${p0.t}</h3><p class="fecha">${fmt(p0.f)}</p><p>${p0.d}</p></div>`;
+document.getElementById("luego").innerHTML=prox.slice(1,6).map(x=>`<li><b>${fmt(x.f)}</b><span>${x.t}</span></li>`).join("");
+// ---------- ¿SABÍAS QUE? ----------
+const cur=[
+["Los villancicos no nacieron para la Navidad: eran canciones de «villanos», los campesinos de las villas, y la Iglesia les cambió la letra.","Del vídeo de la Navidad española"],
+["Papá Noel no lo inventó la Coca-Cola: viene de San Nicolás, un obispo del siglo IV. Y para los niños holandeses, Sinterklaas llega cada año en barco desde España.","Del vídeo de Papá Noel y los Reyes"],
+["El Evangelio no dice que los Magos fueran reyes, ni que fueran tres, ni cómo se llamaban.","Del vídeo de los Reyes Magos"],
+["En la Nochebuena de 1914, en plena Primera Guerra Mundial, soldados alemanes y británicos salieron de las trincheras a darse la mano.","Del vídeo de la tregua de Navidad"],
+["El primer sorteo de la Lotería Nacional se celebró en Cádiz en 1812, con la ciudad sitiada por Napoleón.","Del vídeo de la Lotería"],
+["En 1582, Alicante pagaba en Navidad parte del sueldo de sus trabajadores en turrón.","Del vídeo de la Navidad española"],
+["Las doce uvas empezaron, muy probablemente, como una burla de los madrileños a los ricos que tomaban uvas con champán.","Del vídeo de la Navidad española"],
+["En 1640, a Miguel Juan Pellicer le volvió a crecer en Calanda la pierna que le habían amputado.","Del vídeo del milagro de Calanda"],
+["El primer belén de la historia lo montó San Francisco de Asís en Greccio, en la Nochebuena de 1223.","Del vídeo del belén"],
+["Los sacerdotes españoles tienen el privilegio de vestir de azul el día de la Inmaculada.","Del vídeo de la Inmaculada"],
+];
+const carta=document.getElementById("carta"); let i=Math.floor(Math.random()*cur.length);
+function pinta(){const[c,f]=cur[i];carta.innerHTML=`<p>${c}</p><p class="fuente">${f}</p>`;carta.classList.remove("gira");void carta.offsetWidth;carta.classList.add("gira");}
+pinta(); document.getElementById("otra").onclick=()=>{i=(i+1+Math.floor(Math.random()*(cur.length-1)))%cur.length;pinta();};
+</script>
 </body>
 </html>
