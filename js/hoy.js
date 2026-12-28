@@ -1,0 +1,17 @@
+// «Hoy en la España católica»: rellena [data-hoy] con lo que toca en el día de Madrid. Generado por _fuente/generar.mjs
+(()=>{const M=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],D=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],ETI={"santo":"Santo","virgen":"Virgen","fiesta":"Fiesta","batalla":"Batalla","milagro":"Milagro","historia":"Historia"};
+const hoyMadrid=()=>{const[y,m,d]=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-").map(Number);return Date.UTC(y,m-1,d);};
+const pascua=y=>{const a=y%19,b=y/100|0,c=y%100,d=b>>2,e=b%4,f=(b+8)/25|0,g=(b-f+1)/3|0,h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114;return Date.UTC(y,(n/31|0)-1,n%31+1);};
+const MOV={"-46":["Miércoles de Ceniza","Empieza la Cuaresma: cuarenta días de camino hacia la Pascua."],"-7":["Domingo de Ramos","Jesús entra en Jerusalén y empieza la Semana Santa."],"-3":["Jueves Santo","La Última Cena: Jesús instituye la Eucaristía."],"-2":["Viernes Santo","La Pasión y muerte del Señor."],"-1":["Sábado Santo","Silencio ante el sepulcro. Por la noche, la Vigilia Pascual."],"0":["Domingo de Resurrección","Cristo ha resucitado: la fiesta más grande del año."],"42":["La Ascensión del Señor","Jesús sube al cielo. En España se celebra en domingo."],"49":["Pentecostés","El Espíritu Santo desciende sobre los apóstoles. Es la fiesta del Rocío."],"63":["Corpus Christi","El Señor recorre las calles. En Toledo y Granada, la procesión es el jueves."],"68":["El Sagrado Corazón de Jesús","La fiesta del amor de Cristo."]};
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n;};
+const datos=fetch("/data/hoy.json").then(r=>r.ok?r.json():Promise.reject());
+function lista(D0,t){const f=new Date(t),k=f.toISOString().slice(5,10),y=f.getUTCFullYear(),n=Math.round((t-pascua(y))/864e5),m=MOV[n],an=Math.round((Date.UTC(y,2,25)-pascua(y))/864e5),mueve=an>=-7&&an<=7; // en Semana Santa u Octava, la Anunciación pasa al lunes siguiente
+return[...(m?[{tipo:"fiesta",t:m[0],d:m[1]}]:[]),...(mueve&&n===8?D0["03-25"]:[]),...(mueve&&k==="03-25"?[]:D0[k]||[])];}
+async function pinta(caja,t,max){const D0=await datos,L=lista(D0,t);if(!L.length)return;caja.replaceChildren(...L.slice(0,max).map(x=>{const a=el("article","ef "+x.tipo),h=el("h3","",x.t);a.append(el("span","tipo",ETI[x.tipo]),h,el("p","",x.d));if(x.s){const l=el("a","leer","Ver la historia");l.href="/videos/"+x.s+"/";a.append(l);}return a;}));caja.hidden=false;}
+const txt=t=>{const f=new Date(t);return D[f.getUTCDay()]+", "+f.getUTCDate()+" de "+M[f.getUTCMonth()];};
+const caja=document.querySelector("[data-hoy]"),mover=document.getElementById("mover"),fecha=document.getElementById("fecha");if(!caja)return;
+let t=hoyMadrid();const va=()=>pinta(caja,t,mover?9:3).then(()=>{if(fecha)fecha.textContent=txt(t);const s=document.getElementById("hoySeccion");if(s)s.hidden=false;});
+va().then(()=>{if(mover)mover.hidden=false;}).catch(()=>{});
+if(mover)mover.onclick=ev=>{const n=+ev.target.dataset?.n;if(n){t+=n*864e5;va();}};
+const abre=()=>{const o=location.hash&&document.getElementById(location.hash.slice(1));if(o){const d=o.closest("details");if(d)d.open=true;o.scrollIntoView({block:"center"});}};abre();addEventListener("hashchange",abre);
+})();
