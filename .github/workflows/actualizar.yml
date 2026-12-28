@@ -1,0 +1,55 @@
+name: Actualizar últimos vídeos
+
+# Hora de España: 9:00, 16:00 y 21:00. GitHub trabaja en hora UTC y no sabe del cambio de hora,
+# así que cada turno se lanza dos veces (verano e invierno). Si no hay vídeo nuevo, no hace nada.
+# Va al minuto 3 porque GitHub avisa de retrasos en las horas en punto.
+on:
+  schedule:
+    - cron: "3 7,8 * * *"
+    - cron: "3 14,15 * * *"
+    - cron: "3 19,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: actualizar
+
+env:
+  CANAL_ID: UCrk6asK71Yk7zxLCVjfZD0Q
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Leer el canal
+        run: node .github/scripts/ultimos-videos.mjs
+      - name: Guardar si hay cambios
+        id: guardar
+        run: |
+          git add data/videos.json
+          if git diff --cached --quiet; then echo "Nada nuevo"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualiza vídeos y cifras ($(TZ=Europe/Madrid date +%d-%m-%Y))"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push
+          echo "cambio=si" >> "$GITHUB_OUTPUT"
+      - name: Publicar la web
+        if: steps.guardar.outputs.cambio == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Comprobar que la web lo muestra
+        if: steps.guardar.outputs.cambio == 'si'
+        run: |
+          for i in $(seq 1 20); do
+            sleep 15
+            curl -fsS "https://espanacatolica.github.io/data/videos.json?v=$GITHUB_RUN_ID-$i" -o /tmp/web.json || continue
+            if cmp -s /tmp/web.json data/videos.json; then echo "La web está al día"; exit 0; fi
+          done
+          echo "La web no se ha actualizado"; exit 1
