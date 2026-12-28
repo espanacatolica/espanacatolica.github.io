@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://espanacatolica.github.io/sitemap.xml
