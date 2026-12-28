@@ -1,0 +1,18 @@
+// Imágenes para compartir (1200×630) e iconos, con Google Chrome.  Uso: node _fuente/imagenes.mjs   (solo crea las que faltan)
+import fs from "fs"; import os from "os"; import path from "path"; import { execFileSync } from "child_process"; import { fileURLToPath } from "url"; import { historias } from "./historias.mjs";
+const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), T = fs.mkdtempSync(path.join(os.tmpdir(), "ec-")), CH = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const F = `<meta charset=utf-8><link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Instrument+Sans:wght@600&display=block" rel=stylesheet><style>*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:radial-gradient(90% 120% at 20% 20%,#2f2218,#15100c 70%);color:#EFE5D2;font-family:"IM Fell English"}.m{display:flex;align-items:center;gap:16px;font-size:36px;color:#E9CD8A}</style>`;
+const CRUZ = h => `<svg height=${h} viewBox="0 0 16 22"><path d="M6 0h4v6h6v4h-6v12H6V10H0V6h6z" fill="#CDA557"/></svg>`;
+function foto(html, w, h, sal) { const f = path.join(T, "p.html"), p = path.join(T, "p.png"); fs.writeFileSync(f, html); fs.rmSync(p, { force: true });
+  try { execFileSync(CH, ["--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars", `--user-data-dir=${T}/perfil`, `--window-size=${w},${h}`, "--virtual-time-budget=6000", `--screenshot=${p}`, "file://" + f], { stdio: "ignore", timeout: 25000 }); } catch {}
+  if (!fs.existsSync(p)) throw new Error("sin imagen: " + sal); fs.mkdirSync(path.dirname(sal), { recursive: true });
+  if (sal.endsWith(".jpg")) execFileSync("sips", ["-c", h, w, "-s", "format", "jpeg", "-s", "formatOptions", "78", p, "--out", sal], { stdio: "ignore" }); else fs.copyFileSync(p, sal); }
+const falta = f => !fs.existsSync(path.join(RAIZ, f)), en = f => path.join(RAIZ, f);
+try {
+  if (falta("img/compartir.jpg")) foto(`${F}<body style="display:grid;place-content:center;text-align:center;justify-items:center">${CRUZ(130)}<h1 style="font-weight:400;font-size:138px;line-height:1;margin:26px 0 18px">España Católica</h1><p style="font-style:italic;font-size:42px;color:#E9CD8A">La historia católica de España, contada en 1 minuto</p>`, 1200, 630, en("img/compartir.jpg"));
+  if (falta("img/icono-180.png")) { foto(`<meta charset=utf-8><style>*{margin:0}body{background:#15100c;width:720px;height:720px;overflow:hidden}svg{display:block}</style><svg width=720 height=720 viewBox="0 0 64 64"><rect width=64 height=64 fill="#15100c"/><path d="M27 10h10v12h13v10H37v22H27V32H14V22h13z" fill="#CDA557"/></svg>`, 720, 720, path.join(T, "i.png")); for (const n of [180, 32]) execFileSync("sips", ["-z", n, n, path.join(T, "i.png"), "--out", en(`img/icono-${n}.png`)], { stdio: "ignore" }); }
+  for (const h of historias.filter(h => h.id && falta(`img/videos/${h.slug}.jpg`))) {
+    let b; for (const n of ["oardefault", "hqdefault"]) { const r = await fetch(`https://i.ytimg.com/vi/${h.id}/${n}.jpg`); if (r.ok) { b = Buffer.from(await r.arrayBuffer()).toString("base64"); break; } }
+    const n = h.t.length; foto(`${F}<body style="display:flex;align-items:center"><div style="flex:1;padding:0 56px 0 70px"><div class=m>${CRUZ(44)}España Católica</div><h1 style="font-weight:400;font-size:${n > 38 ? 76 : 92}px;line-height:1.03;margin-top:34px;text-wrap:balance">${h.t}</h1></div><img src="data:image/jpeg;base64,${b}" style="width:400px;height:630px;object-fit:cover">`, 1200, 630, en(`img/videos/${h.slug}.jpg`)); console.log(h.slug);
+  }
+} finally { fs.rmSync(T, { recursive: true, force: true }); }
