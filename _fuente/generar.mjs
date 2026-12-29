@@ -31,7 +31,7 @@ function pagina({ ruta, titulo, desc, img = "/img/compartir.jpg", tipo = "websit
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` : ""}</head>
 <body>
 <nav class="nav" aria-label="Principal"><a class="marca" href="/"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M6 0h4v6h6v4h-6v12H6V10H0V6h6z" fill="#CDA557"/></svg>España Católica</a><div class="iconos">${REDES}</div></nav>
-<ul class="sub">${[["/", "Inicio"], ["/videos/", "Vídeos"], ["/hoy/", "Hoy"], ["/#mapa", "Mapa"], ["/#tienda", "Recursos"]].map(([u, n]) => `<li><a href="${u}"${u === activo ? ' aria-current="page"' : ""}>${n}</a></li>`).join("")}</ul>
+<ul class="sub">${[["/", "Inicio"], ["/videos/", "Vídeos"], ["/hoy/", "Hoy"], ["/#mapa", "Mapa"], ["/tienda/", "Tienda"]].map(([u, n]) => `<li><a href="${u}"${u === activo ? ' aria-current="page"' : ""}>${n}</a></li>`).join("")}</ul>
 <main class="wrap">
 ${cuerpo}
 </main>
@@ -107,7 +107,7 @@ const abre=()=>{const o=location.hash&&document.getElementById(location.hash.sli
 })();
 `);
 // ---------- Google ----------
-const urls = [["/"], ["/videos/"], ["/hoy/"], ["/novena.html"], ["/calendario-2027/"], ...H.map(h => [`/videos/${h.slug}/`])];
+const urls = [["/"], ["/videos/"], ["/hoy/"], ["/novena.html"], ["/calendario-2027/"], ["/tienda/"], ...H.map(h => [`/videos/${h.slug}/`])];
 escribe("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u]) => `<url><loc>${URL_}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 escribe("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${URL_}/sitemap.xml\n`);
 console.log(H.length, "páginas de vídeo,", E.length, "efemérides");
