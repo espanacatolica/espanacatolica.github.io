@@ -40,3 +40,6 @@ main{padding-top:clamp(26px,5vw,52px)!important;padding-bottom:70px!important}
 details{border-top:1px solid var(--linea)} details:last-of-type{border-bottom:1px solid var(--linea)} summary{cursor:pointer;padding:15px 2px;font:400 25px/1.2 "IM Fell English",serif} summary::marker{color:var(--oro)}
 dl{display:grid;grid-template-columns:38px 1fr;gap:0 10px;margin:0 0 20px} dt{color:var(--oro);font:400 24px/1.2 "IM Fell English",serif;padding:9px 0;scroll-margin:120px} dd{margin:0;padding:9px 0;border-bottom:1px solid var(--linea)} dd p{margin:0 0 6px;font-size:16px;line-height:1.5;color:rgba(239,229,210,.78)} dd b{color:var(--perg);font-weight:600;display:block} .anio .nota{margin-top:22px}
 footer{border-top:1px solid var(--linea);padding:46px 22px 56px;text-align:center} footer .fell{font-size:34px;margin:0} footer p{margin:6px 0;color:rgba(239,229,210,.7)} footer .ctas{margin-top:20px}
+
+/* el enlace antiguo «Recursos» se lee «Tienda» hasta que se regeneren las páginas */
+.sub a[href="/#tienda"]{font-size:0}.sub a[href="/#tienda"]::after{content:"Tienda";font-size:15px}
