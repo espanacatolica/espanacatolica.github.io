@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "Rb0b8Gydep8",
+      "titulo": "Este NO es el perro del Papa 🐶🤯",
+      "publicado": "2026-12-29T15:30:28+00:00",
+      "enlace": "https://www.youtube.com/shorts/Rb0b8Gydep8",
+      "miniatura": "https://i.ytimg.com/vi/Rb0b8Gydep8/oardefault.jpg"
+    },
+    {
       "id": "bvDL1KDW9hE",
       "titulo": "Si eres ATEO, deja de decir «adiós» 😳🙏",
       "publicado": "2026-12-29T09:26:05+00:00",
@@ -13,13 +20,6 @@
       "publicado": "2026-12-28T18:13:23+00:00",
       "enlace": "https://www.youtube.com/shorts/t3Sk0A4RZZo",
       "miniatura": "https://i.ytimg.com/vi/t3Sk0A4RZZo/oardefault.jpg"
-    },
-    {
-      "id": "Zm0b1-VjlC4",
-      "titulo": "Un católico NO aplaude las bombas ni defiende al régimen 🇨🇺🙏",
-      "publicado": "2026-12-28T15:02:02+00:00",
-      "enlace": "https://www.youtube.com/shorts/Zm0b1-VjlC4",
-      "miniatura": "https://i.ytimg.com/vi/Zm0b1-VjlC4/oardefault.jpg"
     }
   ]
 }
