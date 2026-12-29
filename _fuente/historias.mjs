@@ -139,8 +139,7 @@ export const historias = [
  "¿Y el nombre? Es el mismo que el de la Virgen de Guadalupe de Extremadura, a la que tenían mucha devoción los conquistadores. Su monasterio, en Cáceres, es uno de los grandes santuarios de España.",
  "Casi tres siglos después, cuando México se levantó para independizarse, el cura Miguel Hidalgo tomó como estandarte una imagen de la Virgen de Guadalupe. Se separaron de España, pero no de su Madre."],
  f: [["Nuestra Señora de Guadalupe de México (Wikipedia)", W + "Nuestra_Se%C3%B1ora_de_Guadalupe_(M%C3%A9xico)"], ["Monasterio de Guadalupe, Cáceres (Wikipedia)", W + "Real_Monasterio_de_Nuestra_Se%C3%B1ora_de_Guadalupe"]] },
-// Pendiente: falta el id, el vídeo aún no está en YouTube.
-{ slug: "por-que-decimos-adios", id: "", tema: "Preguntas", t: "¿Por qué decimos adiós?", d: "Adiós, ojalá, santiamén, domingo: las palabras de cada día que esconden a Dios.",
+{ slug: "por-que-decimos-adios", id: "bvDL1KDW9hE", tema: "Preguntas", t: "¿Por qué decimos adiós?", d: "Adiós, ojalá, santiamén, domingo: las palabras de cada día que esconden a Dios.",
  p: ["«Adiós» viene de «a Dios». Antes se decía entero: «a Dios quedad». Es decir, te dejo en sus manos.",
  "«Ojalá» viene del árabe y también lleva a Dios dentro. «En un santiamén» es el final de una oración en latín: «Spiritus Sancti, amen».",
  "«Domingo» significa «día del Señor». Y al apurar el vaso se decía «hasta verte, Jesús mío», porque algunos vasos llevaban en el fondo las siglas de Jesús, IHS.",
