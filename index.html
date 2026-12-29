@@ -29,7 +29,7 @@ h2{font:400 clamp(34px,8.5vw,54px)/1.02 "IM Fell English",Georgia,serif;margin:0
 .lead{margin:0 0 26px;color:rgba(239,229,210,.72);max-width:46ch}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 /* nav */
-.nav{position:fixed;top:12px;left:12px;right:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 10px 18px;border-radius:18px;background:rgba(21,16,12,.55);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--linea)}
+.nav{position:fixed;top:12px;left:12px;right:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 10px 18px;border-radius:18px;background:rgba(21,16,12,.86);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--linea)}
 .marca{display:flex;white-space:nowrap;align-items:center;gap:10px;text-decoration:none;font:400 21px/1 "IM Fell English",serif}
 .marca svg{width:16px;height:22px}
 .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
@@ -126,22 +126,29 @@ html{scroll-padding-top:18px}
 .redes b{color:var(--perg);font-weight:600}
 [hidden]{display:none!important}
 /* hoy */
-#hoySeccion{padding-bottom:0}
+#hoySeccion{padding-bottom:clamp(60px,9vw,90px)}
 .hoy{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .ef{border-radius:20px;background:var(--fondo2);border:1px solid var(--linea);padding:22px 24px} .ef .tipo{color:var(--oro);font-size:14px;font-weight:600} .ef h3{font:400 clamp(27px,6.4vw,36px)/1.08 "IM Fell English",serif;margin:4px 0 8px;text-wrap:balance} .ef p{margin:0;color:rgba(239,229,210,.85)} .ef .leer{display:inline-block;margin-top:12px;font-weight:600;color:var(--oro2)}
 #fecha::first-letter{text-transform:uppercase}
 .todos{display:flex;justify-content:center;margin-top:24px}
+
 /* tienda */
-.tienda{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.prod{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--fondo2);border:1px solid var(--linea)}
-.prod .foto{height:190px;background:#0d0a08 center/cover no-repeat;position:relative}
-.prod .estado{position:absolute;top:12px;left:12px;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--perg);color:#15100c}
-.prod .estado.pronto{background:rgba(21,16,12,.7);color:var(--perg);border:1px solid var(--linea);backdrop-filter:blur(6px)}
-.prod .cuerpo{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.prod h3{font:400 26px/1.08 "IM Fell English",serif;margin:0}
-.prod p{margin:0;font-size:15px;color:rgba(239,229,210,.75);flex:1}
-.prod .precio{font-weight:600;color:var(--oro2);font-size:15px}
-.prod .cta{align-self:flex-start;margin-top:6px;padding:11px 18px;font-size:15px}
+.tda{background:#f3e8d1;color:#2a1812;--rojo:#8e1f2b}
+.tda h2,.tda h1{color:#2a1812}.tda .lead,.tda .entrada{color:#5c473a}
+.des{display:grid;border-radius:26px;overflow:hidden;background:linear-gradient(120deg,#3a1c42,#7a2f3e);color:#fff3d8;margin-bottom:18px}
+.df{position:relative;display:block;height:330px;overflow:hidden}.df img{position:absolute;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.5);height:auto;max-width:none}
+.df img:nth-child(1){width:150px;left:calc(50% - 158px);top:62px;transform:rotate(-9deg)}.df img:nth-child(2){width:150px;left:calc(50% + 8px);top:62px;transform:rotate(9deg)}.df img:nth-child(3){width:188px;left:calc(50% - 94px);top:34px}
+.di{padding:6px 24px 30px}.di h2,.di h3{font:400 clamp(38px,9vw,56px)/1 "IM Fell English",serif;margin:12px 0 10px;color:#fff3d8}.di p{margin:0;max-width:40ch;color:rgba(255,243,216,.88)}.di .dp{font:400 42px/1 "IM Fell English",serif;margin:18px 0;color:#f3d590}
+.db{display:flex;flex-wrap:wrap;gap:10px}.bt,.bs{padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none}.bt{background:#f3d590;color:#2a1812}.bt:hover{background:#fff}.bs{border:1px solid rgba(255,243,216,.5)}.bs:hover{border-color:#fff}
+@media (min-width:820px){.des{grid-template-columns:1.05fr 1fr;align-items:center}.df{height:460px}.df img:nth-child(1){width:215px;left:calc(50% - 222px);top:92px}.df img:nth-child(2){width:215px;left:calc(50% + 8px);top:92px}.df img:nth-child(3){width:270px;left:calc(50% - 135px);top:38px}.di{padding:30px 44px 30px 10px}}
+.pe{display:inline-block;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:#eadbbd;color:#5c473a}.pe.ya{background:#2f6b45;color:#fff}
+.prs{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.pr{display:flex;flex-direction:column;background:#fffaf0;border-radius:22px;overflow:hidden;box-shadow:0 1px 0 rgba(90,58,34,.18),0 10px 26px rgba(90,58,34,.1)}.pr>img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover}
+.pi{padding:18px 20px 20px;display:flex;flex-direction:column;align-items:flex-start;flex:1}.pi h3{font:400 28px/1.06 "IM Fell English",serif;margin:12px 0 7px}.pi p{margin:0 0 16px;font-size:16px;line-height:1.5;color:#5c473a;flex:1}
+.pp{display:flex;align-items:center;justify-content:space-between;width:100%}.pp b{font:400 28px/1 "IM Fell English",serif;color:var(--rojo)}.pp a{font-size:15px;font-weight:600;padding:10px 18px;border-radius:999px;border:1px solid #b79f7d;text-decoration:none}.pp a:hover{border-color:#2a1812}.pp a.si{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.vt{display:flex;justify-content:center;margin-top:26px}.vt a{background:#2a1812;color:#fff3d8;padding:15px 28px;border-radius:999px;font-weight:600;text-decoration:none}
+@media (max-width:760px){#tienda .prs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:4px 22px 16px;scroll-padding:22px;scrollbar-width:none}#tienda .prs::-webkit-scrollbar{display:none}#tienda .pr{flex:0 0 78%;scroll-snap-align:start}}
+.ntda{margin-left:auto;background:var(--oro2);color:#1a120c;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;text-decoration:none;white-space:nowrap}.ntda:hover{background:#fff}@media (max-width:760px){.nav .iconos{display:none}}
 .apoyo{margin-top:22px;padding:20px 22px;border-radius:20px;border:1px dashed rgba(205,165,87,.45);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
 .apoyo p{margin:0;max-width:52ch;color:rgba(239,229,210,.8)}
 footer{border-top:1px solid var(--linea);padding:50px 22px 60px;text-align:center}
@@ -154,7 +161,8 @@ footer small{display:block;margin-top:26px;font-size:12px;opacity:.45;max-width:
 <body>
 <nav class="nav" aria-label="Principal">
 <a class="marca" href="#"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M6 0h4v6h6v4h-6v12H6V10H0V6h6z" fill="#CDA557"/></svg>España Católica</a>
-<ul><li><a href="/videos/">Vídeos</a></li><li><a href="/hoy/">Hoy</a></li><li><a href="#mapa">Mapa</a></li><li><a href="#calendario">Calendario</a></li><li><a href="#sabias">Curiosidades</a></li><li><a href="#tienda">Recursos</a></li></ul>
+<ul><li><a href="/videos/">Vídeos</a></li><li><a href="/hoy/">Hoy</a></li><li><a href="#mapa">Mapa</a></li><li><a href="#calendario">Calendario</a></li><li><a href="#sabias">Curiosidades</a></li></ul>
+<a class="ntda" href="/tienda/">Tienda</a>
 <div class="iconos">
 <a class="ic" href="https://www.instagram.com/espanacatolica/" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a>
 <a class="ic" href="https://www.tiktok.com/@espanacatolica" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 3c.5 3 2.5 4.8 5.5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a>
@@ -168,8 +176,7 @@ footer small{display:block;margin-top:26px;font-size:12px;opacity:.45;max-width:
 <p class="bio">🇪🇸 La historia católica de España, contada en 1 minuto<br>✝️ Santos, fiestas y curiosidades que no te contaron<br>👇 Nuevo vídeo cada día</p>
 <div class="ctas">
 <a class="cta prim" href="https://www.instagram.com/espanacatolica/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Síguenos en Instagram</a>
-<a class="cta sec" href="https://www.youtube.com/@CatolicaEspa%C3%B1a">Ver en YouTube</a>
-<a class="cta sec" href="https://www.tiktok.com/@espanacatolica">TikTok</a>
+<a class="cta sec" href="#tienda">Ver la tienda</a>
 </div>
 <div class="cifras"><div><b>+700.000</b>visualizaciones</div><div id="total" hidden><b></b>seguidores</div><div><b>Cada día</b>un vídeo nuevo</div></div>
 <ul class="redes" id="redes" hidden></ul>
@@ -184,6 +191,12 @@ footer small{display:block;margin-top:26px;font-size:12px;opacity:.45;max-width:
 <div class="todos"><a class="cta sec" href="/hoy/">Ver otros días</a></div>
 </div>
 </section>
+<section id="tienda" class="tda"><div class="wrap">
+<h2>Tienda</h2><p class="lead">Para rezar, para enseñar a los niños y para regalar.</p>
+<article class="des" data-c="imprimir"><a class="df" href="/calendario-2027/" aria-label="Ver el calendario por dentro"><img src="/img/calendario-2027/enero.jpg" alt=""><img src="/img/calendario-2027/marzo.jpg" alt=""><img src="/img/calendario-2027/portada.jpg" alt="Portada del Calendario 2027"></a><div class="di"><span class="pe ya">Ya disponible</span><h3>Calendario 2027</h3><p>Un dibujo y una historia cada mes, y el santo de cada día. Lo descargas e imprimes hoy mismo.</p><p class="dp">4,99 €</p><div class="db"><a class="bt" href="https://nicomola.gumroad.com/l/calendario2027">Comprar</a><a class="bs" href="/calendario-2027/">Ver por dentro</a></div></div></article>
+<div class="prs"><article class="pr" data-c="libros"><img src="/img/tienda/libro.jpg" alt="" width="1000" height="800" loading="lazy"><div class="pi"><span class="pe ya">Ya disponible</span><h3>Historias de la España católica</h3><p>Veintiséis milagros, santos y batallas, cada uno con su dibujo y sus fuentes. 58 páginas para leer en familia.</p><div class="pp"><b>6,99 €</b><a class="si" href="https://nicomola.gumroad.com/l/historias">Comprar</a></div></div></article><article class="pr" data-c="imprimir"><img src="/img/tienda/laminas.jpg" alt="" width="1000" height="800" loading="lazy"><div class="pi"><span class="pe ya">Ya disponible</span><h3>Láminas para enmarcar</h3><p>Trece dibujos en A4, con su margen: Santiago, los Reyes, Lepanto, Covadonga… Son los del calendario, sin fechas y en más calidad.</p><div class="pp"><b>6,99 €</b><a class="si" href="https://nicomola.gumroad.com/l/laminas">Comprar</a></div></div></article><article class="pr" data-c="gratis"><img src="/img/tienda/rosario.jpg" alt="" width="1000" height="800" loading="lazy"><div class="pi"><span class="pe ya">Ya disponible</span><h3>El Rosario, paso a paso</h3><p>Cómo se reza, con todos los misterios, sus oraciones y el día que toca cada uno.</p><div class="pp"><b>Gratis</b><a class="si" href="/rosario/rosario-paso-a-paso.pdf">Descargar</a></div></div></article></div>
+<div class="vt"><a href="/tienda/">Ver toda la tienda</a></div>
+</div></section>
 <section id="ultimos" hidden>
 <div class="wrap">
 <h2>Últimos vídeos</h2>
@@ -236,18 +249,7 @@ footer small{display:block;margin-top:26px;font-size:12px;opacity:.45;max-width:
 </div>
 </div>
 </section>
-<section id="tienda" style="padding-top:0">
-<div class="wrap">
-<h2>Para rezar y regalar</h2>
-<p class="lead">Recursos para vivir la fe en casa. Los gratuitos se descargan al momento.</p>
-<div class="tienda">
-<article class="prod"><div class="foto" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Adoraci%C3%B3n_de_los_pastores_%28Ma%C3%ADno%29.jpg/960px-Adoraci%C3%B3n_de_los_pastores_%28Ma%C3%ADno%29.jpg');background-position:center 35%"><span class="estado">Gratis</span></div><div class="cuerpo"><h3>Novena de Aguinaldos</h3><p>Las oraciones de cada día, del 16 al 24 de diciembre, listas para rezar en familia delante del belén.</p><span class="precio">Para imprimir o guardar en PDF</span><a class="cta prim" href="novena.html">Descargar gratis</a></div></article>
-<article class="prod"><div class="foto" style="background-image:url('/img/calendario-2027/tarjeta.jpg');background-position:center"><span class="estado">Nuevo</span></div><div class="cuerpo"><h3>Calendario 2027 de la España católica</h3><p>Un dibujo y una historia cada mes, y el santo de cada día. PDF para imprimir en A4.</p><span class="precio">4,99 €</span><a class="cta prim" href="/calendario-2027/">Ver el calendario</a></div></article>
-<article class="prod"><div class="foto" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Adoraci%C3%B3n_de_los_pastores_%28Murillo%29.jpg/960px-Adoraci%C3%B3n_de_los_pastores_%28Murillo%29.jpg');background-position:center 30%"><span class="estado pronto">Próximamente</span></div><div class="cuerpo"><h3>La Navidad española</h3><p>Guía ilustrada de dónde vienen el belén, los villancicos, el turrón y las uvas.</p><span class="precio">Guía en PDF</span><a class="cta sec" href="https://www.instagram.com/espanacatolica/">Avísame por Instagram</a></div></article>
-</div>
-<div class="apoyo"><p>¿Te gusta lo que hacemos? La mejor forma de ayudar es compartir un vídeo con alguien que no nos conozca.</p><a class="cta prim" href="https://www.instagram.com/espanacatolica/">Seguir a España Católica</a></div>
-</div>
-</section>
+<section style="padding-top:0"><div class="wrap"><div class="apoyo"><p>¿Te gusta lo que hacemos? La mejor forma de ayudar es compartir un vídeo con alguien que no nos conozca.</p><a class="cta prim" href="https://www.instagram.com/espanacatolica/">Seguir a España Católica</a></div></div></section>
 <footer>
 <p class="fell">España Católica</p>
 <p>Un vídeo nuevo cada día. ¿Conoces una historia de tu pueblo? Cuéntanosla.</p>
