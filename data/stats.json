@@ -1,10 +1,10 @@
 {
   "fecha": "2026-12-29",
-  "seguidores": { "instagram": 5008, "tiktok": 2802, "youtube": 1470 },
+  "seguidores": { "instagram": 5405, "tiktok": 3013, "youtube": 1520 },
   "masVisto": { "titulo": "¿Tienes bien puesto el belén?", "visualizaciones": 541000, "red": "YouTube", "enlace": "https://www.youtube.com/shorts/wGs4XdOX6K4" },
   "masVistos": [
     { "titulo": "¿Tienes bien puesto el belén?", "texto": "Los errores que casi todos cometemos al montarlo.", "visualizaciones": 541000, "red": "YouTube", "enlace": "https://www.youtube.com/shorts/wGs4XdOX6K4" },
-    { "titulo": "¿Por qué los catalanes celebran San Esteban?", "texto": "El 26 de diciembre, una fiesta con siglos de historia.", "visualizaciones": 237000, "red": "YouTube", "enlace": "https://www.youtube.com/shorts/oUyN8fq__fw" },
-    { "titulo": "Si quitas el belén el 7 de enero, lo estás haciendo mal", "texto": "Hasta cuándo se deja puesto, y por qué.", "visualizaciones": 154000, "red": "YouTube", "enlace": "https://www.youtube.com/shorts/6KswvlPsE9o" }
+    { "titulo": "¿Por qué los catalanes celebran San Esteban?", "texto": "El 26 de diciembre, una fiesta con siglos de historia.", "visualizaciones": 240000, "red": "YouTube", "enlace": "https://www.youtube.com/shorts/oUyN8fq__fw" },
+    { "titulo": "Si quitas el belén el 7 de enero, lo estás haciendo mal", "texto": "Hasta cuándo se deja puesto, y por qué.", "visualizaciones": 170000, "red": "YouTube", "enlace": "https://www.youtube.com/shorts/6KswvlPsE9o" }
   ]
 }
