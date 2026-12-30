@@ -42,7 +42,7 @@ h2{font:400 clamp(34px,8.5vw,54px)/1.02 "IM Fell English",Georgia,serif;margin:0
 .hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;isolation:isolate}
 .hero-img{position:absolute;inset:0;z-index:-2;background:#0b0907 url("https://upload.wikimedia.org/wikipedia/commons/d/d5/Desembarco_de_Col%C3%B3n_de_Di%C3%B3scoro_Puebla.jpg") center 30%/cover no-repeat}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(21,16,12,.55) 0%,rgba(21,16,12,.6) 55%,rgba(21,16,12,.9) 85%,var(--fondo) 100%)}
-.hero-txt{padding:90px 22px 6vh;max-width:1080px;margin:0 auto;width:100%;text-align:center}
+.hero-txt{padding:112px 22px 6vh;max-width:1080px;margin:0 auto;width:100%;text-align:center}
 .hero h1{font:400 clamp(58px,15vw,150px)/.9 "IM Fell English",serif;margin:0;letter-spacing:-.01em;text-shadow:0 4px 40px rgba(0,0,0,.6)}
 .hero p{font:italic 400 clamp(20px,4.6vw,28px)/1.35 "IM Fell English",serif;margin:16px auto 28px;max-width:30ch;color:var(--oro2)}
 .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
@@ -133,6 +133,13 @@ html{scroll-padding-top:18px}
 #fecha::first-letter{text-transform:uppercase}
 .todos{display:flex;justify-content:center;margin-top:24px}
 
+/* el calendario, arriba del todo */
+.anun{display:flex;align-items:center;gap:18px;max-width:560px;margin:0 auto 22px;padding:14px 20px 14px 14px;border-radius:22px;background:linear-gradient(120deg,#3a1c42,#7a2f3e);color:#fff3d8;text-align:left;text-decoration:none;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.anun:hover{background:linear-gradient(120deg,#4a2654,#8e3a4b)}
+.anun-img{position:relative;flex:none;width:112px;height:122px}.anun-img img{position:absolute;width:78px;height:auto;max-width:none;border-radius:4px;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.anun-img img:nth-child(1){right:0;top:8px;transform:rotate(8deg)}.anun-img img:nth-child(2){left:2px;top:5px;transform:rotate(-4deg)}
+.anun-txt b{display:block;font:400 clamp(24px,6.2vw,32px)/1.05 "IM Fell English",serif;text-wrap:balance}.anun-txt span{display:block;margin:7px 0 11px;font-size:15px;line-height:1.35;color:rgba(255,243,216,.88)}.anun-txt i{display:inline-block;font-style:normal;font-weight:600;font-size:15px;padding:9px 17px;border-radius:999px;background:#f3d590;color:#2a1812}
+
 /* tienda */
 .tda{background:#f3e8d1;color:#2a1812;--rojo:#8e1f2b}
 .tda h2,.tda h1{color:#2a1812}.tda .lead,.tda .entrada{color:#5c473a}
@@ -175,6 +182,7 @@ footer small{display:block;margin-top:26px;font-size:12px;opacity:.45;max-width:
 <div class="hero-txt">
 <h1>España Católica</h1>
 <p class="bio">🇪🇸 La historia católica de España, contada en 1 minuto<br>✝️ Santos, fiestas y curiosidades que no te contaron<br>👇 Nuevo vídeo cada día</p>
+<a class="anun" href="/calendario-2027/"><span class="anun-img"><img src="/img/calendario-2027/enero.jpg" alt="" width="720" height="1018"><img src="/img/calendario-2027/portada.jpg" alt="Portada del Calendario 2027" width="800" height="1131"></span><span class="anun-txt"><b>Empieza el 2027 con un santo cada día</b><span>Calendario en PDF, 4,99&nbsp;€. Lo tienes al momento.</span><i>Ver el calendario</i></span></a>
 <div class="ctas">
 <a class="cta prim yt" href="https://www.youtube.com/@CatolicaEspa%C3%B1a?sub_confirmation=1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#c4161c"/></svg>Suscríbete en YouTube</a>
 <a class="cta sec" href="https://www.instagram.com/espanacatolica/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Instagram</a>
@@ -195,7 +203,7 @@ footer small{display:block;margin-top:26px;font-size:12px;opacity:.45;max-width:
 </section>
 <section id="tienda" class="tda"><div class="wrap">
 <h2>Tienda</h2><p class="lead">Para rezar, para enseñar a los niños y para regalar.</p>
-<article class="des" data-c="imprimir"><a class="df" href="/calendario-2027/" aria-label="Ver el calendario por dentro"><img src="/img/calendario-2027/enero.jpg" alt="Página de enero del Calendario 2027, con los Reyes Magos en camello"><img src="/img/calendario-2027/marzo.jpg" alt="Página de marzo del Calendario 2027, con un paso de Semana Santa"><img src="/img/calendario-2027/portada.jpg" alt="Portada del Calendario 2027"></a><div class="di"><span class="pe ya">Ya disponible</span><h3>Calendario 2027</h3><p>Un dibujo y una historia cada mes, y el santo de cada día. Lo descargas e imprimes hoy mismo.</p><p class="dp">4,99 €</p><div class="db"><a class="bt" href="https://nicomola.gumroad.com/l/calendario2027">Comprar</a><a class="bs" href="/calendario-2027/">Ver por dentro</a></div></div></article>
+<article class="des" data-c="imprimir"><a class="df" href="/calendario-2027/" aria-label="Ver el calendario por dentro"><img src="/img/calendario-2027/enero.jpg" alt="Página de enero del Calendario 2027, con los Reyes Magos en camello"><img src="/img/calendario-2027/marzo.jpg" alt="Página de marzo del Calendario 2027, con un paso de Semana Santa"><img src="/img/calendario-2027/portada.jpg" alt="Portada del Calendario 2027"></a><div class="di"><span class="pe ya">Ya disponible</span><h3>Calendario 2027</h3><p>Un dibujo y una historia cada mes, y el santo de cada día. Es un PDF: lo descargas al momento, también desde fuera de España.</p><p class="dp">4,99 €</p><div class="db"><a class="bt" href="https://nicomola.gumroad.com/l/calendario2027" data-goatcounter-click="comprar-calendario" data-goatcounter-title="Pulsa comprar el calendario">Comprar</a><a class="bs" href="/calendario-2027/">Ver por dentro</a></div></div></article>
 <div class="prs"><article class="pr" data-c="libros"><img src="/img/tienda/libro.jpg" alt="Portada del libro «Historias de la España católica»" width="1000" height="800" loading="lazy"><div class="pi"><span class="pe ya">Ya disponible</span><h3>Historias de la España católica</h3><p>Veintiséis milagros, santos y batallas, cada uno con su dibujo y sus fuentes. 58 páginas para leer en familia.</p><div class="pp"><b>6,99 €</b><a class="si" href="https://nicomola.gumroad.com/l/historias">Comprar</a></div></div></article><article class="pr" data-c="imprimir"><img src="/img/tienda/laminas.jpg" alt="Láminas enmarcadas de Santiago, la Sagrada Familia, los Reyes Magos y Lepanto" width="1000" height="800" loading="lazy"><div class="pi"><span class="pe ya">Ya disponible</span><h3>Láminas para enmarcar</h3><p>Trece dibujos en A4, con su margen: Santiago, los Reyes, Lepanto, Covadonga… Son los del calendario, sin fechas y en más calidad.</p><div class="pp"><b>6,99 €</b><a class="si" href="https://nicomola.gumroad.com/l/laminas">Comprar</a></div></div></article><article class="pr" data-c="gratis"><img src="/img/tienda/rosario.jpg" alt="Guía «El Rosario, paso a paso»" width="1000" height="800" loading="lazy"><div class="pi"><span class="pe ya">Ya disponible</span><h3>El Rosario, paso a paso</h3><p>Cómo se reza, con todos los misterios, sus oraciones y el día que toca cada uno.</p><div class="pp"><b>Gratis</b><a class="si" href="/rosario/rosario-paso-a-paso.pdf">Descargar</a></div></div></article></div>
 <div class="vt"><a href="/tienda/">Ver toda la tienda</a></div>
 </div></section>
