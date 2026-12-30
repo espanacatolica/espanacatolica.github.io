@@ -123,8 +123,6 @@ section{padding:clamp(70px,12vw,120px) 0}
 @media (max-width:760px){.ult{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px 8px;scroll-padding:22px;scrollbar-width:none}.ult::-webkit-scrollbar{display:none}.ult .vid{flex:0 0 66%;scroll-snap-align:start}}
 html{scroll-padding-top:18px}
 .hero-txt .bio{font-size:clamp(16px,4.4vw,25px);line-height:1.45;max-width:none;text-wrap:balance}
-.redes{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;color:rgba(239,229,210,.75)}
-.redes b{color:var(--perg);font-weight:600}
 [hidden]{display:none!important}
 /* hoy */
 #hoySeccion{padding-bottom:clamp(60px,9vw,90px)}
@@ -188,8 +186,7 @@ footer small{display:block;margin-top:26px;font-size:12px;opacity:.45;max-width:
 <a class="cta sec" href="https://www.instagram.com/espanacatolica/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Instagram</a>
 <a class="cta sec" href="#tienda">Tienda</a>
 </div>
-<div class="cifras"><div><b>+3 millones</b>visualizaciones</div><div id="total" hidden><b></b>seguidores</div><div><b>Cada día</b>un vídeo nuevo</div></div>
-<ul class="redes" id="redes" hidden></ul>
+<div class="cifras"><div><b>+3 millones</b>visualizaciones</div><div><b>Cada día</b>un vídeo nuevo</div></div>
 </div>
 <span class="credito">Dióscoro Puebla, «Primer desembarco de Cristóbal Colón en América» (1862), Museo del Prado</span>
 </header>
@@ -383,9 +380,6 @@ const cuando=p=>{const d=new Date(p),f=new Date(d);f.setHours(0,0,0,0);const n=M
 let paginas={}; const listas=lee("data/paginas.json").then(p=>{paginas=p;}).catch(()=>{});
 listas.then(()=>lee("data/videos.json")).then(({videos})=>{const t=videos.slice(0,3).map(v=>tarjeta(v,cuando(v.publicado))).filter(Boolean);if(!t.length)return;document.getElementById("listaUltimos").replaceChildren(...t);document.getElementById("ultimos").hidden=false;}).catch(()=>{});
 listas.then(()=>lee("data/stats.json")).then(s=>{
-const r=s.seguidores,tot=r.instagram+r.tiktok+r.youtube,T=document.getElementById("total"),R=document.getElementById("redes");
-T.querySelector("b").textContent="+"+num(Math.floor(tot/100)*100);T.hidden=false;
-R.replaceChildren(...[["Instagram",r.instagram],["TikTok",r.tiktok],["YouTube",r.youtube]].map(([n,c])=>{const l=crea("li","",n+" ");l.append(crea("b","",num(c)));return l;}));R.hidden=false;
 const L=document.getElementById("listaVistos"),nuevos=s.masVistos.map(v=>tarjeta(v,`${num(v.visualizaciones)} en ${v.red}`)).filter(Boolean);
 if(nuevos.length){L.querySelectorAll("[data-sustituye]").forEach(e=>e.remove());L.prepend(...nuevos);[...L.children].slice(6).forEach(e=>e.remove());}
 }).catch(()=>{});
