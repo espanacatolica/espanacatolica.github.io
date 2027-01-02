@@ -118,9 +118,14 @@ section{padding:clamp(70px,12vw,120px) 0}
 .vid .num{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(239,229,210,.16);backdrop-filter:blur(6px);margin-bottom:10px}
 .vid h3{font:400 25px/1.08 "IM Fell English",serif;margin:0}
 .vid p{margin:6px 0 0;font-size:14px;color:rgba(239,229,210,.7)}
-.ult{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.ult .vid{aspect-ratio:9/14}
-@media (max-width:760px){.ult{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px 8px;scroll-padding:22px;scrollbar-width:none}.ult::-webkit-scrollbar{display:none}.ult .vid{flex:0 0 66%;scroll-snap-align:start}}
+/* últimos vídeos: pasan solos, en curva, y se arrastran */
+.ult{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:calc(var(--an)*14/9*1.16 + 20px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;--an:172px}
+.ult.coge{cursor:grabbing}
+.ult .vid{position:absolute;left:0;top:calc(var(--an)*14/9*.08 + 10px);width:var(--an);aspect-ratio:9/14;will-change:transform;-webkit-touch-callout:none}
+.ult .vid h3{font-size:20px}.ult .vid .txt{padding:14px}
+@media (min-width:761px){.ult{--an:236px}.ult .vid h3{font-size:24px}}
+.ult.quieto{height:auto;display:flex;gap:14px;overflow-x:auto;touch-action:auto;padding:10px 22px}.ult.quieto .vid{position:relative;top:0;flex:0 0 var(--an)}
+.pausa{display:flex;align-items:center;gap:8px;margin:14px auto 0;background:none;color:rgba(239,229,210,.75);border:1px solid var(--linea);border-radius:999px;padding:9px 16px;font:500 14px "Instrument Sans",sans-serif;cursor:pointer}
 html{scroll-padding-top:18px}
 .hero-txt .bio{font-size:clamp(16px,4.4vw,25px);line-height:1.45;max-width:none;text-wrap:balance}
 [hidden]{display:none!important}
@@ -374,11 +379,40 @@ const crea=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e
 function tarjeta(v,etiqueta){
 const id=(String(v.enlace).match(/^https:\/\/www\.youtube\.com\/shorts\/([\w-]{11})$/)||[])[1]; if(!id)return null;
 const a=crea("a","vid"),im=crea("img"),tx=crea("div","txt"); a.href=paginas[id]?`/videos/${paginas[id]}/`:v.enlace; im.alt=`Dibujo del vídeo «${v.titulo}»`; im.loading="lazy"; im.src=`https://i.ytimg.com/vi/${id}/oardefault.jpg`;
-im.onerror=()=>{im.onerror=null;im.src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;};
+// Si falta la portada vertical, YouTube manda una imagen gris de 120 px: se usa la apaisada, ampliada hasta quitarle los lados.
+const otra=()=>{im.onerror=im.onload=null;im.src=`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;im.style.scale=Math.max(1,im.offsetWidth/im.offsetHeight*16/9)||1.34;};
+im.onerror=otra; im.onload=()=>{if(im.naturalWidth<200)otra();}; im.draggable=false; a.draggable=false;
 tx.append(crea("span","num",etiqueta),crea("h3","",v.titulo)); if(v.texto)tx.append(crea("p","",v.texto)); a.append(im,tx); return a;}
+function pasa(c,hechas){
+const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(quieto){c.classList.add("quieto");c.replaceChildren(...hechas.map(h=>h()));return;}
+let cartas=[],paso=0,ancho=0,pos=0,vel=0,ult=0,cogido=null,movido=0,visible=false,parado=false,encima=false;
+const mide=()=>{const W=c.clientWidth;if(!W||W===ancho)return;ancho=W;
+c.replaceChildren(hechas[0]());const w=c.firstChild.offsetWidth;paso=w+14;
+const n=hechas.length*Math.ceil((W+paso*2)/(paso*hechas.length));
+cartas=Array.from({length:n},(_,i)=>{const e=hechas[i%hechas.length]();if(i>=hechas.length){e.tabIndex=-1;e.setAttribute("aria-hidden","true");}return e;});
+c.replaceChildren(...cartas);pos=Math.max(22,(W-paso*3)/2);pinta();};
+const pinta=()=>{const T=paso*cartas.length;cartas.forEach((e,i)=>{let x=(((i*paso+pos+paso)%T)+T)%T-paso;const u=Math.max(-1.3,Math.min(1.3,(x+paso/2-ancho/2)/Math.max(ancho/2,1)));
+e.style.transform=`translateX(${x.toFixed(2)}px) perspective(900px) rotateY(${(-u*24).toFixed(2)}deg) scale(${(1+.1*u*u).toFixed(4)})`;});};
+const anda=t=>{if(!visible)return;const dt=Math.min(50,t-ult||16);ult=t;
+if(!cogido){vel*=Math.pow(.94,dt/16);if(Math.abs(vel)<.01)vel=0;pos+=vel*dt-(parado||encima?0:.028*dt);pinta();}
+requestAnimationFrame(anda);};
+new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!visible){visible=true;ult=0;requestAnimationFrame(anda);}else visible=v;}).observe(c);
+new ResizeObserver(mide).observe(c);
+c.addEventListener("pointerdown",e=>{if(e.button)return;cogido={x:e.clientX,t:e.timeStamp,id:e.pointerId};movido=0;vel=0;});
+c.addEventListener("pointermove",e=>{if(!cogido||e.pointerId!==cogido.id)return;const d=e.clientX-cogido.x,dt=Math.max(1,e.timeStamp-cogido.t);movido+=Math.abs(d);
+if(movido>6&&!c.hasPointerCapture(e.pointerId)){c.setPointerCapture(e.pointerId);c.classList.add("coge");}
+vel=vel*.6+d/dt*.4;pos+=d;cogido.x=e.clientX;cogido.t=e.timeStamp;pinta();});
+const suelta=e=>{if(!cogido)return;if(e.timeStamp-cogido.t>90)vel=0;vel=Math.max(-2,Math.min(2,vel));cogido=null;c.classList.remove("coge");};
+c.addEventListener("pointerup",suelta);c.addEventListener("pointercancel",suelta);
+c.addEventListener("click",e=>{if(movido>6){e.preventDefault();e.stopPropagation();}movido=0;},true);
+c.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")encima=true;});c.addEventListener("pointerleave",e=>{encima=false;if(e.pointerType==="mouse")suelta(e);});
+c.addEventListener("focusin",e=>{const i=cartas.indexOf(e.target);if(i<0||!e.target.matches(":focus-visible"))return;c.scrollLeft=0;encima=true;pos=(ancho-paso)/2-i*paso;pinta();});c.addEventListener("focusout",()=>{encima=false;});
+const b=crea("button","pausa","Parar");b.type="button";b.onclick=()=>{parado=!parado;b.textContent=parado?"Seguir":"Parar";};c.after(b);
+mide();}
 const cuando=p=>{const d=new Date(p),f=new Date(d);f.setHours(0,0,0,0);const n=Math.round((hoy-f)/864e5);return n<=0?"Hoy":n===1?"Ayer":fmt(d);};
 let paginas={}; const listas=lee("data/paginas.json").then(p=>{paginas=p;}).catch(()=>{});
-listas.then(()=>lee("data/videos.json")).then(({videos})=>{const t=videos.slice(0,3).map(v=>tarjeta(v,cuando(v.publicado))).filter(Boolean);if(!t.length)return;document.getElementById("listaUltimos").replaceChildren(...t);document.getElementById("ultimos").hidden=false;}).catch(()=>{});
+listas.then(()=>lee("data/videos.json")).then(({videos})=>{const t=videos.slice(0,10).map(v=>()=>tarjeta(v,cuando(v.publicado))).filter(h=>h());if(!t.length)return;document.getElementById("ultimos").hidden=false;pasa(document.getElementById("listaUltimos"),t);}).catch(()=>{});
 listas.then(()=>lee("data/stats.json")).then(s=>{
 const L=document.getElementById("listaVistos"),nuevos=s.masVistos.map(v=>tarjeta(v,`${num(v.visualizaciones)} en ${v.red}`)).filter(Boolean);
 if(nuevos.length){L.querySelectorAll("[data-sustituye]").forEach(e=>e.remove());L.prepend(...nuevos);[...L.children].slice(6).forEach(e=>e.remove());}
